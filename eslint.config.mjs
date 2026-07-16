@@ -80,6 +80,13 @@ export default antfu(
   },
 
   {
+    files: ['src/lib/unistyles/**/*.ts'],
+    rules: {
+      'ts/consistent-type-definitions': 'off',
+    },
+  },
+
+  {
     plugins: {
       'react-compiler': reactCompiler,
     },

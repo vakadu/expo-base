@@ -28,14 +28,11 @@ const darkTheme = {
   },
 };
 
-type AppThemes = {
-  light: typeof lightTheme;
-  dark: typeof darkTheme;
-};
-
 declare module 'react-native-unistyles' {
-
-  export type UnistylesThemes = {} & AppThemes;
+  export interface UnistylesThemes {
+    light: typeof lightTheme;
+    dark: typeof darkTheme;
+  }
 }
 
 StyleSheet.configure({
