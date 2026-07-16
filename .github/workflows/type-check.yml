@@ -13,42 +13,42 @@
 name: Type Check (tsc)
 
 on:
-  push:
-    branches: [main, master]
-  pull_request:
-    branches: [main, master]
+    push:
+        branches: [main, master]
+    pull_request:
+        branches: [main, master]
 
 permissions:
-  contents: read
-  pull-requests: write
+    contents: read
+    pull-requests: write
 
 jobs:
-  type-check:
-    name: Type Check (tsc)
-    runs-on: ubuntu-latest
-    steps:
-      - name: 📦 Checkout project repo
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+    type-check:
+        name: Type Check (tsc)
+        runs-on: ubuntu-latest
+        steps:
+            - name: 📦 Checkout project repo
+                uses: actions/checkout@v4
+                with:
+                    fetch-depth: 0
 
-      - name: 📦 Setup Node + PNPM + install deps
-        uses: ./.github/actions/setup-node-pnpm-install
+            - name: 📦 Setup Node + PNPM + install deps
+                uses: ./.github/actions/setup-node-pnpm-install
 
-      - name: 📦 Install Reviewdog
-        if: github.event_name == 'pull_request'
-        uses: reviewdog/action-setup@v1
+            - name: 📦 Install Reviewdog
+                if: github.event_name == 'pull_request'
+                uses: reviewdog/action-setup@v1
 
-      - name: 🏃‍♂️ Run TypeScript PR # Reviewdog tsc errorformat: %f:%l:%c - error TS%n: %m
-        # We only need to add the reviewdog step if it's a pull request
-        if: github.event_name == 'pull_request'
-        run: |
-          pnpm type-check | reviewdog -name="tsc" -efm="%f(%l,%c): error TS%n: %m" -reporter="github-pr-review" -filter-mode="nofilter" -fail-on-error -tee
-        env:
-          REVIEWDOG_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+            - name: 🏃‍♂️ Run TypeScript PR # Reviewdog tsc errorformat: %f:%l:%c - error TS%n: %m
+                # We only need to add the reviewdog step if it's a pull request
+                if: github.event_name == 'pull_request'
+                run: |
+                    pnpm type-check | reviewdog -name="tsc" -efm="%f(%l,%c): error TS%n: %m" -reporter="github-pr-review" -filter-mode="nofilter" -fail-on-error -tee
+                env:
+                    REVIEWDOG_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name:
-          🏃‍♂️ Run TypeScript Commit
-          # If it's not a Pull Request then we just need to run the type-check
-        if: github.event_name != 'pull_request'
-        run: pnpm type-check
+            - name:
+                    🏃‍♂️ Run TypeScript Commit
+                # If it's not a Pull Request then we just need to run the type-check
+                if: github.event_name != 'pull_request'
+                run: pnpm type-check

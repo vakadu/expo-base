@@ -11,32 +11,32 @@ import '@/lib/unistyles';
 export { ErrorBoundary } from 'expo-router';
 
 export const unstable_settings = {
-  initialRouteName: '(app)',
+	initialRouteName: '(app)',
 };
 
 SplashScreen.preventAutoHideAsync();
 SplashScreen.setOptions({
-  duration: 500,
-  fade: true,
+	duration: 500,
+	fade: true,
 });
 
 export default function RootLayout() {
-  return (
-    <GestureHandlerRootView style={styles.container}>
-      <KeyboardProvider>
-        <APIProvider>
-          <Stack>
-            <Stack.Screen name="(app)" options={{ headerShown: false }} />
-          </Stack>
-          <FlashMessage position="top" />
-        </APIProvider>
-      </KeyboardProvider>
-    </GestureHandlerRootView>
-  );
+	return (
+		<GestureHandlerRootView style={styles.container}>
+			<KeyboardProvider>
+				<APIProvider>
+					<Stack>
+						<Stack.Screen name="(app)" options={{ headerShown: false }} />
+					</Stack>
+					<FlashMessage position="top" />
+				</APIProvider>
+			</KeyboardProvider>
+		</GestureHandlerRootView>
+	);
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
+	container: {
+		flex: 1,
+	},
 });

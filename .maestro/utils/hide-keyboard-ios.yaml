@@ -1,6 +1,6 @@
 appId: ${APP_ID}
 tags:
-  - util
+    -   util
 ---
-- tapOn:
-    id: Return # Keyboard Return
+-   tapOn:
+        id: Return # Keyboard Return

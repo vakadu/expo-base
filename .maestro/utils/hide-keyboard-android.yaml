@@ -1,5 +1,5 @@
 appId: ${APP_ID}
 tags:
-  - util
+    -   util
 ---
-- hideKeyboard
+-   hideKeyboard
