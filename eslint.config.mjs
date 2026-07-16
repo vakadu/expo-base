@@ -83,7 +83,7 @@ export default antfu(
 	},
 
 	{
-		files: ['src/lib/unistyles/**/*.ts'],
+		files: ['src/theme/**/*.ts'],
 		rules: {
 			'ts/consistent-type-definitions': 'off',
 		},
