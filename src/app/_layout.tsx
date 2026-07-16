@@ -5,8 +5,8 @@ import FlashMessage from 'react-native-flash-message';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 
-import { APIProvider } from '@/lib/api';
-import '@/lib/unistyles';
+import { APIProvider } from '@/api';
+import '@/theme';
 
 export { ErrorBoundary } from 'expo-router';
 
